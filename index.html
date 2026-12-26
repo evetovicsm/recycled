@@ -153,7 +153,6 @@ function draw(){
  }else{
   const by=SCHEDULE.years[iso(i.date).slice(0,4)].by,n=nextAfter(i.date+DAY);
   let s=i.types.length?`${names(i.types)}, valamint a szokásos vegyes hulladék.`:'Ezen a héten csak a vegyes hulladékot viszik el.'+(n?` Legközelebb: ${names(n.types).toLowerCase()} (${short(n.date)}).`:'');
-  s+=` Reggel ${by.replace(':00','')} óráig kell kitenni.`;
   if(i.moved)s+=` Az ünnep miatt áthelyezve, eredetileg: ${long(i.due)}.`;
   if(iso(i.date).endsWith('-12-25'))s+=' Ez karácsony napja. A PDF nem jelez változást, ezért érdemes rákérdezni a DTKH-nál.';
   if(!i.moved&&iso(i.date).endsWith('-01-01'))s+=' Ez újév napja. A PDF nem jelez változást, ezért érdemes rákérdezni a DTKH-nál.';
