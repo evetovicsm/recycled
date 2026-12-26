@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recycled</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#eef0f2" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#2a2d31" media="(prefers-color-scheme:dark)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root,[data-scheme=grey]{--hero:light-dark(#eef0f2,#2a2d31);--ground:light-dark(#cfd4d9,#1e2023);--line:light-dark(#e1e4e7,#383c41);--pick:light-dark(#f2f4f5,#2a2d31);--bg:light-dark(#fff,#141517);--ink:light-dark(#1a1c1f,#f1f2f3);--soft:light-dark(#5d646b,#a9b0b7)}
+[data-scheme=sky]{--hero:light-dark(#c4e6f8,#1d3f55);--ground:light-dark(#86bdd9,#142c3c);--line:light-dark(#d9e4ea,#2f4350);--pick:light-dark(#e6f4fb,#1f3644);--bg:light-dark(#fff,#11202a);--ink:light-dark(#14252f,#eaf4fa);--soft:light-dark(#546873,#a5bac6)}
+[data-scheme=mint]{--hero:light-dark(#c8f0dc,#1c4638);--ground:light-dark(#8ecfb0,#133026);--line:light-dark(#d8e7df,#2d463c);--pick:light-dark(#e5f8ee,#1e3a30);--bg:light-dark(#fff,#10211b);--ink:light-dark(#14281f,#e8f7ef);--soft:light-dark(#52695e,#a3bdb1)}
+[data-scheme=lavender]{--hero:light-dark(#ddd5fb,#3a3163);--ground:light-dark(#b4a6ea,#282145);--line:light-dark(#e3dff0,#3d3757);--pick:light-dark(#f1edfe,#312a50);--bg:light-dark(#fff,#1a1629);--ink:light-dark(#211b38,#f1edfd);--soft:light-dark(#645d7c,#b5add0)}
+[data-scheme=teal]{--hero:light-dark(#0f5f63,#0c4447);--ground:light-dark(#0a4346,#082f31);--line:light-dark(#d6e3e3,#28494b);--pick:light-dark(#e2f1f1,#173f41);--bg:light-dark(#fff,#0c1e1f);--ink:light-dark(#0e2a2c,#e6f5f5);--soft:light-dark(#4f6869,#a0bdbe)}
+[data-scheme=peach]{--hero:light-dark(#f8cfbd,#4a2b2a);--ground:light-dark(#e3a78f,#331d1e);--line:light-dark(#e6dcd7,#40343a);--pick:light-dark(#fdeae2,#38272a);--bg:light-dark(#fff,#1d1719);--ink:light-dark(#22201f,#f7ece7);--soft:light-dark(#675c58,#c0aea7)}
+:root{color-scheme:light dark;--logo:light-dark(#2f7d3a,#74c97c);--plastic:#ffcf24;--paper:#2f73d8;--green:#3f8f46;--tree:#1f5f45;--mixed:#4b4e55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header,main{padding-inline:max(16px,calc(50vw - 480px))}
+header{background:linear-gradient(var(--hero) calc(100% - 92px),var(--ground) 0);padding-top:20px}
+h1{font-size:26px;line-height:1;margin:0;display:flex;align-items:center;gap:8px}h1 svg{width:34px;height:34px;flex:none;fill:var(--logo)}
+[data-scheme=teal] header{color:#fff}[data-scheme=teal] header button{color:var(--ink)}[data-scheme=teal] header #mine,[data-scheme=teal] h1 svg{color:#fff;fill:#fff}[data-scheme=teal] header #days [aria-pressed=true]{color:var(--bg)}[data-scheme=teal] header :focus-visible{outline-color:#fff}h2{font-size:26px;line-height:1.1;margin:0}h3{font-size:18px;margin:0}
+p{margin:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+[hidden]{display:none!important}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#menu,#mine{min-height:44px;border-radius:22px;background:var(--bg);padding:0 16px;font-weight:500}
+#menu{display:flex;align-items:center;gap:10px}
+#mine{display:block;margin:16px auto 0;background:none;padding:0 8px;font-weight:400}#mine b{text-decoration:underline;text-underline-offset:4px}
+header:has(#ask:not([hidden])){min-height:100dvh}
+#ask{max-width:520px;margin:0 auto;padding:clamp(32px,9vh,90px) 0 140px;text-align:center}#ask h2{font-size:clamp(28px,7vw,40px);outline:0}#ask p{margin-top:12px}
+#days{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+#days button{min-height:76px;border-radius:16px;background:var(--bg);font-size:20px;font-weight:700;padding:0}
+#days [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.week{text-align:center;margin-top:8px}
+.nav{width:48px;height:48px;border-radius:50%;background:var(--bg);font-size:24px;line-height:1}
+#when{font-size:clamp(28px,6vw,46px);font-weight:700;line-height:1.05;margin-top:4px}
+#sum{text-align:center;margin:12px auto 0;max-width:34em;min-height:3em}
+#bins{display:flex;justify-content:center;gap:clamp(8px,4vw,48px);min-height:266px;padding-block:14px 16px;align-items:end}
+#bins figure{margin:0;flex:0 1 160px;text-align:center}
+#bins svg{display:block;width:100%;height:auto;max-height:200px}
+figcaption{font-weight:700;font-size:17px;line-height:1.2;margin-top:6px}
+#bins .none{align-self:center;max-width:26em;text-align:center;background:var(--bg);padding:20px;border-radius:14px}
+@media(max-width:600px){header{background:linear-gradient(var(--hero) calc(100% - 100px),var(--ground) 0);padding-top:12px}
+.nav{width:44px;height:44px}#mine{margin-top:6px}#when{font-size:clamp(23px,7vw,30px)}
+#sum{margin-top:8px}#bins{min-height:206px;padding-block:8px 10px}#bins figure{flex-basis:110px}figcaption{min-height:58px;font-size:16px}
+main{padding-block:20px 32px!important}.bar{gap:6px}.bar h2{font-size:20px;white-space:nowrap}
+dialog #schemes{row-gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+dialog{margin:auto 0 0;border-radius:20px 20px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}}
+main{padding-block:32px 48px}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:14px}.bar h2{flex:1}
+.bar .nav{background:var(--pick)}
+#cal h3{margin:22px 0 6px;font-size:16px;font-weight:500;color:var(--soft)}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:68px;padding:8px 12px;text-align:left;border-top:1px solid var(--line)}
+.row b{font-size:30px;line-height:1;text-align:center}.row>span{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.row small{flex:0 0 100%;font-size:14px;color:var(--soft)}
+#end{margin-top:18px;color:var(--soft)}
+.chip{font-size:14px;font-weight:500;line-height:1.2;padding:4px 8px;border-radius:6px;color:#fff;background:var(--c)}
+.chip.plastic{color:#22201f}.chip.mixed{background:none;color:var(--soft);padding-inline:0}
+dialog{border:0;padding:20px;background:var(--bg);color:var(--ink);width:min(100%,560px);max-width:none;max-height:85dvh;overflow:auto;border-radius:20px;overscroll-behavior:contain}
+dialog::backdrop{background:#0009}
+dialog .bar{margin:0 0 8px}
+details{border-top:1px solid var(--line)}summary{display:flex;align-items:center;gap:12px;min-height:56px;font-weight:700;font-size:18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::before{content:"";width:18px;height:22px;border-radius:3px 3px 6px 6px;background:var(--c)}
+summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:400}details[open] summary::after{content:"–"}
+details p{padding-bottom:8px}details p:last-child{padding-bottom:18px}.next{font-weight:500}
+dialog h3{margin:10px 0 8px}fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 0}legend{float:left;width:100%;font-size:18px;font-weight:700;margin-bottom:10px}
+#schemes{clear:both;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#schemes label{position:relative;text-align:center;font-size:14px;cursor:pointer;padding:6px 0}#schemes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#modes{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--pick);border-radius:12px;padding:4px;margin-bottom:14px}
+#modes label{position:relative;cursor:pointer}#modes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#modes span{display:grid;place-items:center;min-height:44px;border-radius:9px}#modes :checked+span{background:var(--ink);color:var(--bg);font-weight:500}#modes :focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+#schemes i{display:block;width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(var(--hero) 58%,var(--ground) 0);box-shadow:0 0 0 1px #8888}
+#schemes :checked+i{outline:3px solid;outline-offset:3px;outline-color:light-dark(#1a1c1f,#fff)}#schemes :checked~span{font-weight:700}#schemes :focus-visible~span{text-decoration:underline;text-underline-offset:4px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--soft);font-size:15px}footer p{margin-top:6px;max-width:70ch}a{color:inherit}
+</style><script>try{const s=localStorage.getItem('recycled-scheme');if(/^(grey|sky|mint|lavender|teal|peach)$/.test(s))document.documentElement.dataset.scheme=s;const m=localStorage.getItem('recycled-mode');if(/^(light|dark)$/.test(m))document.documentElement.dataset.mode=m}catch{}</script></head><body>
+<header>
+<div class="top"><h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.77 7.15L7.2 4.78l1.03-1.71c.39-.65 1.33-.65 1.72 0l1.48 2.46-1.23 2.06-1 1.62-3.43-2.06zm15.95 5.82l-1.6-2.66-3.46 2L18.87 16H20c.76 0 1.45-.43 1.79-1.11.14-.28.21-.58.21-.89 0-.36-.1-.71-.28-1.03zM16 21h1.5c.76 0 1.45-.43 1.79-1.11L20.74 17H16v-2l-4 4 4 4v-2zm-6-4H5.7l-.84 1.41c-.3.5-.32 1.12-.06 1.65.28.57.87.94 1.52.94H10v-4zm-3.88-2.65l1.73 1.04L6.48 9.9 1 11.27l1.7 1.02-.41.69c-.35.59-.38 1.31-.07 1.92l1.63 3.26 2.27-3.81zm10.9-9.21l-1.3-2.17C15.35 2.37 14.7 2 14 2h-3.53l3.12 5.2-1.72 1.03 5.49 1.37 1.37-5.49-1.71 1.03z"/></svg>Recycled</h1><button id="menu" aria-haspopup="dialog"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2h18M1 8h18M1 14h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Menü</button></div>
+<section id="ask" hidden><h2 tabindex="-1">Melyik napon viszik el nálad a hulladékot?</h2><p>Ezt az eszköz megjegyzi, legközelebb nem kell megadni.</p><div id="days"></div></section>
+<div id="view" hidden>
+<button id="mine">A hulladékgyűjtés napja nálam: <b></b></button>
+<div class="week"><p id="rel"></p><p id="when"></p></div>
+<p id="sum"></p>
+<div id="bins"></div>
+</div>
+</header>
+<main hidden>
+<h2>Következő gyűjtési napok</h2>
+<div id="cal"></div>
+<p id="end"></p>
+<footer>
+<p>Az időpontok a DTKH halásztelki hulladéknaptáraiból származnak:  <a href="https://www.dtkh.hu/dl/city/2726/2314_Hal%C3%A1sztelek_Hullad%C3%A9knapt%C3%A1r2027.pdf">2027</a>.</p>
+</footer>
+</main>
+<dialog id="guide" aria-labelledby="gh"><div class="bar"><h2 id="gh">Menü</h2><button class="nav" id="close" aria-label="Bezárás">×</button></div><h3>Mi hova való?</h3><div id="list"></div><fieldset><legend>Színek</legend><div id="modes"></div><div id="schemes"></div></fieldset></dialog>
+<script src="schedule.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),DAY=864e5,ALL=expandSchedule(SCHEDULE);
+const D={tue:['Kedd','kedd',1],wed:['Szerda','szerda',2],thu:['Csütörtök','csütörtök',3],fri:['Péntek','péntek',4]};
+const T={
+ plastic:{n:'Műanyag, fém',s:'Műanyag',d:'PET-palack, tejtermékek kiöblített poharai és tégelyei, kozmetikai és tisztítószerek flakonjai, fólia, műanyag kupak, élelmiszerek műanyag csomagolása, tejes és üdítős italoskarton. Fém italosdoboz, konzervdoboz, fémkupak.'},
+ paper:{n:'Papír',s:'Papír',d:'Összehajtogatott hullámkarton, élelmiszer-, kozmetikum- és cipősdoboz, újság, szórólap, csomagoló- és nyomtatópapír, tojástartó, füzet, könyv.'},
+ green:{n:'Zöldhulladék',s:'Zöld',d:'Falevél, fűnyesedék és gyom zsákolva. Gallyak, ágak kötegelve, legfeljebb 1 m hosszan és 5 cm átmérőig.'},
+ tree:{n:'Fenyőfa',s:'Fenyő',d:'Karácsonyfa. Januárban viszik el, a zöldhulladékos napokon.'},
+ mixed:{n:'Vegyes hulladék',s:'Csak vegyes',d:'Nem újrahasznosítható háztartási hulladék. Minden héten elviszik a gyűjtési napon.'}};
+const iso=t=>new Date(t).toISOString().slice(0,10),utc=k=>Date.parse(k+'T00:00Z');
+const fmt=(t,o)=>new Date(t).toLocaleDateString('hu-HU',{timeZone:'UTC',...o});
+const long=t=>fmt(t,{weekday:'long',day:'numeric',month:'long'}),short=t=>fmt(t,{weekday:'long',day:'numeric',month:'short'});
+const full=t=>fmt(t,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const monday=t=>t-(new Date(t).getUTCDay()+6)%7*DAY;
+const now=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())};
+const FROM=utc(SCHEDULE.from),TO=utc(SCHEDULE.to),W0=monday(FROM),W1=monday(TO)+7*DAY;
+const clamp=t=>Math.min(W1,Math.max(W0,t));
+const rel=(d,t)=>{const g=(d-t)/DAY,w=(monday(d)-monday(t))/DAY/7;return g===0?'Ma':g===1?'Holnap':g===-1?'Tegnap':w===0?'Ezen a héten':w===1?'Jövő héten':w===-1?'Múlt héten':w<0?`${-w} hete`:`${w} hét múlva`};
+let day=null,week;
+try{const s=localStorage.getItem('recycled-day');if(Object.hasOwn(D,s))day=s}catch{}
+
+function info(w,d=day){
+ const due=w+D[d][2]*DAY,k=iso(due),ok=due>=FROM&&due<=TO,m=SCHEDULE.moved[k];
+ return{due,ok,date:m?utc(m):due,moved:!!m,types:ok?ALL[d][k]||[]:[]};
+}
+function current(){const t=now(),w=monday(t);return clamp(info(w).date<t?w+7*DAY:w)}
+
+const mark={
+ plastic:'<path d="M73 98h14v9q9 6 9 16v36q0 5-5 5H69q-5 0-5-5v-36q0-10 9-16z" fill="#22201f"/><path d="M64 130h32v14H64z" fill="#ffcf24"/>',
+ paper:'<path d="M58 106h44v52H58z" fill="#fff"/><path d="M65 115h30M65 126h30M65 136h30M65 146h18" stroke="#2f73d8" stroke-width="4"/>',
+ mixed:'<path d="M69 116q-14 14-11 32 1 12 22 12t22-12q3-18-11-32z" fill="#d5d7dc"/><path d="M68 105h24l-7 11H75z" fill="#d5d7dc"/>'};
+function pic(t){
+ const sh='<ellipse cx="84" cy="188" rx="66" ry="7" fill="#000" opacity=".18"/>';
+ let g;
+ if(t==='tree')g='<path d="M72 160h16v26H72z" fill="#7a4a2b"/><path d="M80 14 112 66H98l26 44h-16l28 54H24l28-54H36l26-44H48z" fill="#1f5f45"/><path d="M80 14 112 66H98l26 44h-16l28 54H80z" fill="#000" opacity=".2"/>';
+ else if(t==='green')g='<path d="M52 44Q34 22 48 12q14 6 14 30zM84 44Q78 12 98 4q14 18 0 40zM104 46q4-24 26-22 2 18-14 24z" fill="#6cb84a"/><path d="M36 44q44-10 88 0l8 130q0 12-12 12H40q-12 0-12-12z" fill="#3f8f46"/><path d="M100 41q14 1 24 3l8 130q0 12-12 12h-16z" fill="#000" opacity=".18"/><path d="M80 158q-32-20-8-60 36 24 8 60zm0 0v-44" fill="#d9f0c4" stroke="#3f8f46" stroke-width="3"/>';
+ else g=`<circle cx="50" cy="176" r="12" fill="#22201f"/><circle cx="110" cy="176" r="12" fill="#22201f"/><path d="M30 54h100l-10 118q-1 8-9 8H49q-8 0-9-8z" fill="var(--${t})"/><path d="M112 54h18l-10 118q-1 8-9 8h-9z" fill="#000" opacity=".2"/><path d="M22 42q0-14 14-14h88q14 0 14 14v14H22z" fill="var(--${t})"/><path d="M22 48h116v8H22z" fill="#000" opacity=".22"/><path d="M36 32h70" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>${mark[t]}`;
+ return`<svg viewBox="0 0 160 198" aria-hidden="true">${sh}${g}</svg>`;
+}
+const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' és '+a.at(-1);
+const names=ts=>{const s=join(ts.map(t=>T[t].n.toLowerCase()));return s[0].toUpperCase()+s.slice(1)};
+function nextAfter(t,type){
+ for(let w=monday(t);w<=W1;w+=7*DAY){const i=info(w);if(i.ok&&i.date>=t&&(type?i.types.includes(type):i.types.length))return i}
+}
+function draw(){
+ week=current();
+ const i=info(week),t=now();
+ $('mine').lastElementChild.textContent=D[day][1];
+ $('rel').textContent=rel(i.date,t);
+ $('when').textContent=(new Date(i.date).getUTCFullYear()!==new Date(t).getUTCFullYear()?full(i.date):long(i.date)).replace(/^./,c=>c.toUpperCase());
+ if(!i.ok){
+  $('sum').textContent='';
+  $('bins').innerHTML=`<p class="none">${i.due>TO?'Erre a hétre még nincs adat. A betöltött naptár utolsó napja: '+full(TO)+'.':'Erre a hétre nincs adat. A betöltött naptár első napja: '+full(FROM)+'.'}</p>`;
+ }else{
+  const by=SCHEDULE.years[iso(i.date).slice(0,4)].by,n=nextAfter(i.date+DAY);
+  let s=i.types.length?`${names(i.types)}, valamint a szokásos vegyes hulladék.`:'Ezen a héten csak a vegyes hulladékot viszik el.'+(n?` Legközelebb: ${names(n.types).toLowerCase()} (${short(n.date)}).`:'');
+  s+=` Reggel ${by.replace(':00','')} óráig kell kitenni.`;
+  if(i.moved)s+=` Az ünnep miatt áthelyezve, eredetileg: ${long(i.due)}.`;
+  if(iso(i.date).endsWith('-12-25'))s+=' Ez karácsony napja. A PDF nem jelez változást, ezért érdemes rákérdezni a DTKH-nál.';
+  if(!i.moved&&iso(i.date).endsWith('-01-01'))s+=' Ez újév napja. A PDF nem jelez változást, ezért érdemes rákérdezni a DTKH-nál.';
+  $('sum').textContent=s;
+  $('bins').innerHTML=[...i.types,'mixed'].map(x=>`<figure>${pic(x)}<figcaption>${T[x].n}</figcaption></figure>`).join('');
+ }
+ drawList(t);
+}
+function drawGuide(){
+ const t=now();
+ $('list').innerHTML=Object.entries(T).map(([k,v])=>{const n=day&&k!=='mixed'&&nextAfter(t,k);
+  return`<details name="g" style="--c:var(--${k})"><summary>${v.n}</summary>${k==='mixed'||!day?'':`<p class="next">${n?'Legközelebb: '+short(n.date):'Nincs több időpont a betöltött naptárban'}</p>`}<p>${v.d}</p></details>`}).join('');
+}
+function show(ask){$('ask').hidden=!ask;$('view').hidden=ask;document.querySelector('main').hidden=ask}
+function ask(){
+ $('days').innerHTML=Object.entries(D).map(([k,v])=>`<button data-d="${k}" aria-pressed="${k===day}">${v[0]}</button>`).join('');
+ show(true);
+}
+function drawList(t){
+ let h='',m='';
+ for(let w=week+7*DAY;w<=week+14*DAY;w+=7*DAY){
+  const i=info(w);if(!i.ok)continue;
+  const mo=fmt(i.date,{month:'long',year:'numeric'}),ts=i.types.length?i.types:['mixed'];
+  if(mo!==m)h+=`<h3>${m=mo}</h3>`;
+  h+=`<div class="row"><b>${new Date(i.date).getUTCDate()}</b><span><small>${rel(i.date,t)}${i.moved?', áthelyezve: '+fmt(i.date,{weekday:'long'}):''}</small>${ts.map(k=>`<span class="chip ${k}" style="--c:var(--${k})">${T[k].s}</span>`).join('')}</span></div>`;
+ }
+ $('cal').innerHTML=h;
+ $('end').textContent=week+14*DAY+D[day][2]*DAY<=TO?'':`A betöltött naptár utolsó napja: ${full(TO)}. A következő évit a DTKH oldalán érdemes keresni.`;
+}
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ day=b.dataset.d;try{localStorage.setItem('recycled-day',day)}catch{}
+ show(false);draw();scrollTo(0,0);$('mine').focus({preventScroll:true})};
+$('mine').onclick=()=>{ask();scrollTo(0,0);document.querySelector('#ask h2').focus({preventScroll:true})};
+const SCHEMES={grey:'Szürke',sky:'Égkék',mint:'Menta',lavender:'Levendula',teal:'Petrol',peach:'Barack'},MODES={auto:'Automatikus',light:'Világos',dark:'Sötét'};
+$('schemes').innerHTML=Object.entries(SCHEMES).map(([k,n])=>`<label><input type="radio" name="scheme" id="s-${k}" value="${k}"${k===(document.documentElement.dataset.scheme||'grey')?' checked':''}><i data-scheme="${k}"></i><span>${n}</span></label>`).join('');
+$('modes').innerHTML=Object.entries(MODES).map(([k,n])=>`<label><input type="radio" name="mode" id="m-${k}" value="${k}"${k===(document.documentElement.dataset.mode||'auto')?' checked':''}><span>${n}</span></label>`).join('');
+$('modes').onchange=e=>{const k=e.target.value;if(k==='auto')delete document.documentElement.dataset.mode;else document.documentElement.dataset.mode=k;try{localStorage.setItem('recycled-mode',k)}catch{}};
+$('schemes').onchange=e=>{const k=e.target.value;document.documentElement.dataset.scheme=k;try{localStorage.setItem('recycled-scheme',k)}catch{}};
+$('menu').onclick=()=>{drawGuide();$('guide').showModal()};
+$('close').onclick=()=>$('guide').close();
+$('guide').onclick=e=>{if(e.target===$('guide')){const b=$('guide').getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right)$('guide').close()}};
+let seen=now();document.addEventListener('visibilitychange',()=>{if(day&&!document.hidden&&now()!==seen){seen=now();draw()}});
+if(day){show(false);draw()}else ask();
+try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch{}
+}
+</script>
+</body></html>
